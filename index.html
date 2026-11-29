@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PennyGuard</title>
+  <link rel="stylesheet" href="PennyGuard.css">
+  <script src="PennyGuard.js" defer></script>
+</head>
+<body>
+    <main> 
+       <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">PG</div>
+        <div class="brand-copy">
+          <h1>PennyGuard</h1>
+          <p data-i18n="tagline">Kundalik xarajatlaringizni tushunarli boshqaring.</p>
+        </div>
+        <div class="header-actions">
+          <div class="language-control">
+            <span data-i18n="languageLabel">Til</span>
+            <div class="language-switcher" role="group" aria-label="Til" data-i18n-aria="languageLabel">
+              <button type="button" class="language-option active" data-language="uz" aria-pressed="true">UZ</button>
+              <button type="button" class="language-option" data-language="ru" aria-pressed="false">RU</button>
+              <button type="button" class="language-option" data-language="en" aria-pressed="false">EN</button>
+            </div>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">●</span> <span data-i18n="privacyNote">Ma’lumotlar shu brauzerda saqlanadi</span></p>
+        </div>
+       </header>
+
+       <section class="summary-grid" aria-label="Xarajatlar ko‘rsatkichlari" data-i18n-aria="summaryLabel">
+        <article class="summary-card summary-card-primary">
+          <span data-i18n="totalLabel">Jami xarajat</span>
+          <strong id="total-amount">0 so‘m</strong>
+        </article>
+        <article class="summary-card">
+          <span data-i18n="todayLabel">Bugungi xarajat</span>
+          <strong id="today-total">0 so‘m</strong>
+        </article>
+        <article class="summary-card">
+          <span data-i18n="periodTotalLabel">Tanlangan davr jami</span>
+          <strong id="report-total">0 so‘m</strong>
+        </article>
+        <article class="summary-card">
+          <span data-i18n="averageLabel">O‘rtacha kunlik</span>
+          <strong id="average-daily">0 so‘m</strong>
+        </article>
+       </section>
+
+       <section class="report-panel">
+        <h2 data-i18n="reportTitle">Hisobot</h2>
+
+        <label for="report-mode" data-i18n="reportModeLabel">Hisobot turi:</label>
+        <select id="report-mode">
+          <option value="month" data-i18n="monthMode">Oy bo‘yicha</option>
+          <option value="range" data-i18n="rangeMode">Sana oralig‘i bo‘yicha</option>
+        </select>
+
+        <div id="month-filter">
+          <label for="report-month" data-i18n="monthLabel">Oyni tanlang:</label>
+          <input id="report-month" type="month">
+        </div>
+
+        <div id="range-filter" hidden>
+          <label for="report-start" data-i18n="startDateLabel">Boshlanish sanasi:</label>
+          <input id="report-start" type="date">
+
+          <label for="report-end" data-i18n="endDateLabel">Tugash sanasi:</label>
+          <input id="report-end" type="date">
+        </div>
+
+        <button id="apply-report" type="button" data-i18n="showReport">Hisobotni ko‘rsatish</button>
+
+        <div class="category-filters" id="category-filters" aria-label="Kategoriya bo‘yicha filtrlash" data-i18n-aria="categoryFilterLabel">
+          <button class="category-filter active" type="button" data-category="all" data-i18n="allCategories" aria-pressed="true">Barchasi</button>
+          <button class="category-filter" type="button" data-category="nonushta" data-i18n-category="nonushta" aria-pressed="false">Nonushta</button>
+          <button class="category-filter" type="button" data-category="tushlik" data-i18n-category="tushlik" aria-pressed="false">Tushlik</button>
+          <button class="category-filter" type="button" data-category="kechki-ovqat" data-i18n-category="kechki-ovqat" aria-pressed="false">Kechki ovqat</button>
+          <button class="category-filter" type="button" data-category="avtobus" data-i18n-category="avtobus" aria-pressed="false">Avtobus</button>
+          <button class="category-filter" type="button" data-category="taksi" data-i18n-category="taksi" aria-pressed="false">Taksi</button>
+          <button class="category-filter" type="button" data-category="uy" data-i18n-category="uy" aria-pressed="false">Uy-ro‘zg‘or</button>
+          <button class="category-filter" type="button" data-category="talim" data-i18n-category="talim" aria-pressed="false">Ta’lim</button>
+          <button class="category-filter" type="button" data-category="aloqa" data-i18n-category="aloqa" aria-pressed="false">Aloqa</button>
+          <button class="category-filter" type="button" data-category="sogliq" data-i18n-category="sogliq" aria-pressed="false">Sog‘liq</button>
+          <button class="category-filter" type="button" data-category="boshqa" data-i18n-category="boshqa" aria-pressed="false">Boshqa</button>
+        </div>
+
+        <h3 data-i18n="categoryTotalsTitle">Kategoriyalar bo‘yicha</h3>
+        <ul id="report-category-list"></ul>
+
+        <h3 data-i18n="chartTitle">Xarajatlar diagrammasi</h3>
+        <div
+          id="category-chart"
+          class="category-chart"
+          aria-label="Tanlangan davr xarajatlari kategoriyalar diagrammasi" data-i18n-aria="chartAria"
+        ></div>
+       </section>
+       <h2 data-i18n="newExpenseTitle">Yangi xarajat</h2>
+       <form id="expense-form">
+        <label for="expense-name" data-i18n="expenseNameLabel">Xarajat nomi:</label>
+        <input
+        id="expense-name"
+        type="text"
+        placeholder="Masalan: Oshxonada tushlik" data-i18n-placeholder="expenseNamePlaceholder"
+        required
+        maxlength="60"
+        >
+        <label for="expense-category" data-i18n="categoryLabel">Kategoriya</label>
+    <select id="expense-category" required>
+        <option value="" disabled selected data-i18n="chooseCategory">Kategoriyani tanlang</option>
+        <option value="nonushta" data-i18n-category="nonushta">Ovqat — nonushta</option>
+        <option value="tushlik" data-i18n-category="tushlik">Ovqat — tushlik</option>
+        <option value="kechki-ovqat" data-i18n-category="kechki-ovqat">Ovqat — kechki ovqat</option>
+        <option value="avtobus" data-i18n-category="avtobus">Transport — avtobus</option>
+        <option value="taksi" data-i18n-category="taksi">Transport — taksi</option>
+        <option value="uy" data-i18n-category="uy">Uy-ro‘zg‘or</option>
+        <option value="talim" data-i18n-category="talim">Ta’lim</option>
+        <option value="aloqa" data-i18n-category="aloqa">Aloqa</option>
+        <option value="sogliq" data-i18n-category="sogliq">Sog‘liq</option>
+        <option value="boshqa" data-i18n-category="boshqa">Boshqa</option>
+    </select>
+    
+        <label for="expense-amount" data-i18n="amountLabel">Summa:</label>  
+        <input
+            id="expense-amount"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Masalan: 20000" data-i18n-placeholder="amountPlaceholder"
+            required
+        > 
+
+        <label for="expense-date" data-i18n="dateLabel">Sana:</label>
+        <input id="expense-date" type="date" required>
+        
+        <button type="submit" data-i18n="addExpense">Xarajat qo‘shish</button>
+       </form>
+       <h2 data-i18n="expenseListTitle">Xarajatlar ro‘yxati</h2>
+       <ul id="expense-list"></ul>
+
+       <section class="feedback-card" aria-labelledby="feedback-title">
+        <div class="feedback-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 18.5V5.75C5 4.78 5.78 4 6.75 4h10.5c.97 0 1.75.78 1.75 1.75v9.5c0 .97-.78 1.75-1.75 1.75H9l-4 3v-1.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8.5 8.5h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feedback-copy">
+          <span class="feedback-eyebrow" data-i18n="feedbackEyebrow">PennyGuard V2 · Beta</span>
+          <h2 id="feedback-title" data-i18n="feedbackTitle">Fikringizni eshitmoqchimiz</h2>
+          <p data-i18n="feedbackDescription">Qaysi qismi qulay bo‘ldi yoki nimani yaxshilash kerak? Qisqa fikringiz keyingi versiyani yaxshilashga yordam beradi.</p>
+        </div>
+        <a
+          class="feedback-link"
+          href="https://docs.google.com/forms/d/e/1FAIpQLScns9ACHorUv013PVQBlI4CnhcFmNXVK-Na11RUqkaYlXmY9A/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="feedbackButton">Fikr bildirish</span> <span aria-hidden="true">↗</span>
+        </a>
+       </section>
+    </main>
+</body>
+</html>
+
+
